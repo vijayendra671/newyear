@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2026 - Celebration</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="animations.css">
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">Happy New Year</h1>
+                <p class="subtitle">2026 - Celebrate the Moment</p>
+                <div class="year-display">2026</div>
+            </div>
+        </header>
+
+        <section class="message-section">
+            <div class="message-content">
+                <h2 class="gradient-text">The Countdown is On</h2>
+                <p class="message-text">Stay with us as the clock strikes midnight. A dazzling celebration overlay with fireworks, confetti, and sparkle will appear automatically at 12:00 AM on January 1, 2026.</p>
+                <div class="hearts">
+                    <span class="heart">♥</span>
+                    <span class="heart">♥</span>
+                    <span class="heart">♥</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="countdown-section">
+            <div class="clock">
+                <div class="clock-face">
+                    <div class="time-display" id="timeDisplay">00:00:00</div>
+                </div>
+            </div>
+            <p class="message-text" style="text-align:center; max-width:640px; margin:0 auto;">When the timer reaches midnight on Jan 1, 2026, the celebration overlay will appear automatically with confetti and sound.</p>
+        </section>
+    </div>
+
+        <script src="script.js"></script>
+        <script src="enhanced-animations.js"></script>
+        <script>
+            // Testing helper: show the New Year animation immediately on this page
+            window.addEventListener('load', function () {
+                if (typeof triggerNewYearAnimation === 'function') {
+                    setTimeout(triggerNewYearAnimation, 300);
+                }
+
+                // Fire a quick burst of fireworks + enhanced confetti for demo
+                if (typeof createFireworks === 'function') {
+                    let bursts = 0;
+                    const burstInterval = setInterval(() => {
+                        bursts++;
+                        const x = Math.random() * window.innerWidth;
+                        const y = Math.random() * window.innerHeight * 0.4 + 50; // upper area
+                        createFireworks(x, y);
+                        if (bursts >= 6) clearInterval(burstInterval);
+                    }, 600);
+                }
+
+                if (typeof createEnhancedConfetti === 'function') {
+                    setTimeout(createEnhancedConfetti, 500);
+                } else if (typeof createConfetti === 'function') {
+                    setTimeout(createConfetti, 500);
+                }
+            });
+        </script>
+</body>
+</html>
